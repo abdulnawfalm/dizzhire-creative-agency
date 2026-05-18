@@ -1,0 +1,260 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* COLORS */
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #ffffff;
+  --surface: rgba(255, 255, 255, 0.72);
+
+  --border: #e8e6eb;
+
+  --accent: #aa3bff;
+  --accent-hover: #9828f3;
+
+  --accent-bg: rgba(170, 59, 255, 0.08);
+  --accent-border: rgba(170, 59, 255, 0.22);
+
+  --card-bg: rgba(255, 255, 255, 0.65);
+
+  --shadow-sm:
+    0px 2px 10px rgba(0, 0, 0, 0.04);
+
+  --shadow:
+    0px 10px 30px rgba(0, 0, 0, 0.08);
+
+  --shadow-lg:
+    0px 20px 60px rgba(0, 0, 0, 0.12);
+
+  /* TYPOGRAPHY */
+  --sans: "DM Sans", "Proxima Nova", sans-serif;
+  --heading: "Futura", "DM Sans", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* RADIUS */
+  --radius-sm: 14px;
+  --radius: 20px;
+  --radius-lg: 28px;
+
+  color-scheme: light;
+
+  font-family: var(--sans);
+  line-height: 1.5;
+  font-weight: 400;
+
+  color: var(--text);
+  background: var(--bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* DARK MODE */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #a1a1b3;
+    --text-h: #f8f8fc;
+
+    --bg: #111217;
+    --surface: rgba(19, 20, 27, 0.75);
+
+    --border: #242633;
+
+    --accent: #c084fc;
+    --accent-hover: #d29cff;
+
+    --accent-bg: rgba(192, 132, 252, 0.12);
+    --accent-border: rgba(192, 132, 252, 0.22);
+
+    --card-bg: rgba(21, 22, 31, 0.72);
+
+    --shadow-sm:
+      0px 2px 10px rgba(0, 0, 0, 0.2);
+
+    --shadow:
+      0px 10px 30px rgba(0, 0, 0, 0.35);
+
+    --shadow-lg:
+      0px 20px 60px rgba(0, 0, 0, 0.45);
+
+    color-scheme: dark;
+  }
+}
+
+/* RESET */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(170, 59, 255, 0.08),
+      transparent 32%
+    ),
+    var(--bg);
+
+  overflow-x: hidden;
+}
+
+/* ROOT */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* TYPOGRAPHY */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+
+  color: var(--text-h);
+
+  font-family: var(--heading);
+  font-weight: 600;
+
+  letter-spacing: -0.04em;
+}
+
+h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.95;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+}
+
+p {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* LINKS */
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* BUTTONS */
+
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+
+  font-family: var(--sans);
+}
+
+/* SELECTION */
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(170, 59, 255, 0.3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(170, 59, 255, 0.5);
+}
+
+/* UTILITIES */
+
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius-lg);
+}
+
+.container-main {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.text-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--text-h),
+    var(--accent)
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1024px) {
+  :root {
+    font-size: 15px;
+  }
+
+  .container-main {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    font-size: 14px;
+  }
+
+  body {
+    background-size: 120%;
+  }
+}
